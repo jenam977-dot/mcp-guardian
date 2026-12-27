@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jenam977-dot/mcp-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/jenam977-dot/mcp-guardian/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/mcp-guardian-cli.svg)](https://pypi.org/project/mcp-guardian-cli/)
 
 **Your AI agent trusts every MCP server you connect. Should it?**
 
