@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-guardian-cli"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic security scanner for MCP configs and tool definitions — tool poisoning, rug pulls, secret exposure, lethal trifecta. Offline, no LLM."
 readme = "README.md"
 requires-python = ">=3.10"

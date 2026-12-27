@@ -73,6 +73,19 @@ connected at once.
 **Rug-pull pinning** — hash every tool definition you approved; fail CI
 when one silently changes:
 
+As a GitHub Action:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jenam977-dot/mcp-guardian@v0.2.0
+  with:
+    path: mcp.json
+    fail-on: high
+    # pin: mcp-pin.json   # optional rug-pull check
+```
+
+Or directly:
+
 ```bash
 mcp-guardian pin tools-snapshot.json -o mcp-pin.json   # after review
 mcp-guardian scan tools-snapshot.json --pin mcp-pin.json  # in CI / on update
