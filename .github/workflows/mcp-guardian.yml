@@ -1,0 +1,11 @@
+name: MCP Guardian (dogfood)
+on: [push, pull_request]
+jobs:
+  mcp-guardian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          path: examples/good.json
+          min-score: "90"
