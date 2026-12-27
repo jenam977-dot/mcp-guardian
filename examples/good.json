@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "notes": {
+      "command": "mcp-server-notes",
+      "args": [
+        "--root",
+        "/home/user/project/notes"
+      ],
+      "env": {
+        "NOTES_TOKEN": "${NOTES_TOKEN}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_notes",
+      "description": "Search notes in the configured folder by keyword and return matching titles.",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "keyword": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "keyword"
+        ]
+      }
+    }
+  ]
+}
