@@ -1,5 +1,8 @@
 # MCP Guardian
 
+[![CI](https://github.com/jenam977-dot/mcp-guardian/actions/workflows/ci.yml/badge.svg)](https://github.com/jenam977-dot/mcp-guardian/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Your AI agent trusts every MCP server you connect. Should it?**
 
 MCP Guardian is a deterministic, offline security scanner for
@@ -9,9 +12,23 @@ it reads the same JSON your client reads and answers: *is it safe to
 approve this, and what changed since I last approved it?*
 
 ```bash
-pip install mcp-guardian-cli
+pip install mcp-guardian-cli   # PyPI name; the command is mcp-guardian
 mcp-guardian scan ~/.config/Claude/claude_desktop_config.json
 mcp-guardian scan tools-snapshot.json --format html > report.html
+```
+
+Real output on the bundled bad example (`mcp-guardian scan examples/bad.json`, trimmed):
+
+```text
+MCP Guardian — BLOCK  score 0/100 (F)
+servers: files, githb, web   tools: 3
+lethal trifecta: private_data=YES, untrusted_content=YES, exfil_or_write=YES
+
+[CRITICAL] MG001 Pipe-to-shell install  (server:web)
+[CRITICAL] MG002 Server runs with sudo  (server:files)
+[CRITICAL] MG020 Hard-coded secret in config  (server:githb)
+[CRITICAL] MG102 Tool-poisoning language  (tool:read_file)
+[CRITICAL] MG300 Lethal trifecta present  (session)
 ```
 
 ## Why
@@ -81,4 +98,8 @@ known-bad in what you showed it" — still read descriptions before
 approving, pin versions, and split private-data servers from
 untrusted-content servers.
 
-MIT · Python ≥ 3.10 · zero dependencies
+MIT (see [LICENSE](LICENSE)) · Python ≥ 3.10 · zero dependencies
+
+## Contributing
+
+Issues and pull requests welcome. Good first contributions: a new check/rule with a test, a provider preset, or a docs fix. Run the test suite before opening a PR (see Develop above, where present).
